@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoHealOS Dashboard</title>
+    <link rel="stylesheet" href="/dashboard/style.css">
+</head>
+<body>
+    <main class="shell">
+        <section class="topbar">
+            <div class="brand">
+                <div class="brand-mark">AH</div>
+                <div>
+                    <p class="eyebrow">Autonomous Monitoring Platform</p>
+                    <h2 class="brand-title">AutoHealOS</h2>
+                </div>
+            </div>
+            <div class="topbar-meta">
+                <span class="meta-chip">Live Telemetry</span>
+                <span class="meta-chip">Policy Engine</span>
+                <span class="meta-chip">Safe Demo Mode</span>
+                <button id="notify-toggle" class="meta-chip meta-action" type="button">Enable Notifications</button>
+            </div>
+        </section>
+
+        <section class="hero">
+            <div class="hero-copy-wrap">
+                <p class="eyebrow">Policy-Driven Autonomous OS Framework</p>
+                <h1>AutoHealOS Control Center</h1>
+                <p class="hero-copy">
+                    Real-time visibility into CPU, memory, processes, anomalies, and autonomous corrective actions.
+                </p>
+                <div class="hero-callouts">
+                    <div class="callout">
+                        <span>Monitor</span>
+                        <strong>System + Process Health</strong>
+                    </div>
+                    <div class="callout">
+                        <span>Analyze</span>
+                        <strong>Thresholds + Anomalies</strong>
+                    </div>
+                    <div class="callout">
+                        <span>Respond</span>
+                        <strong>Alerts + Action Decisions</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-status">
+                <div class="status-card">
+                    <span>Service Status</span>
+                    <strong id="service-status" class="status-pill status-starting">Starting...</strong>
+                </div>
+                <div class="status-card">
+                    <span>Last Sample</span>
+                    <strong id="last-sample">Waiting...</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="metrics-grid">
+            <article class="metric-card">
+                <span>CPU Usage</span>
+                <strong id="cpu-value">0%</strong>
+                <small id="cpu-threshold">Threshold: --</small>
+            </article>
+            <article class="metric-card">
+                <span>Memory Usage</span>
+                <strong id="memory-value">0%</strong>
+                <small id="memory-threshold">Threshold: --</small>
+            </article>
+            <article class="metric-card">
+                <span>Disk Usage</span>
+                <strong id="disk-value">0%</strong>
+                <small id="process-count">Processes: 0</small>
+            </article>
+            <article class="metric-card">
+                <span>Active Alerts</span>
+                <strong id="alert-count">0</strong>
+                <small id="action-count">Actions: 0</small>
+            </article>
+        </section>
+
+        <section class="panel-grid">
+            <article class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>CPU Trend</h2>
+                        <p>Rolling system utilization.</p>
+                    </div>
+                    <span class="panel-tag">Live</span>
+                </div>
+                <canvas id="cpuChart"></canvas>
+            </article>
+
+            <article class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Memory Trend</h2>
+                        <p>Rolling memory pressure.</p>
+                    </div>
+                    <span class="panel-tag">Live</span>
+                </div>
+                <canvas id="memoryChart"></canvas>
+            </article>
+        </section>
+
+        <section class="panel-grid">
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Top Processes</h2>
+                        <p>Highest CPU or memory consumers.</p>
+                    </div>
+                    <span class="panel-tag">Top 10</span>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PID</th>
+                                <th>Name</th>
+                                <th>CPU %</th>
+                                <th>MEMORY (MB)</th>
+                                <th>Threat Risk</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="process-table"></tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Alerts & Actions</h2>
+                        <p>Latest anomalies and remediation events.</p>
+                    </div>
+                    <span class="panel-tag">Recent</span>
+                </div>
+                <div id="alerts-list" class="alert-list"></div>
+            </article>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/dashboard/dashboard.js" defer></script>
+</body>
+</html>
